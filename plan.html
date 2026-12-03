@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แผนรายสัปดาห์ — Smart Fridge & Recipe Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>แผน 9 รอบ (รอบละ 1 สัปดาห์)</h1>
+    <p>เป้าหมายที่ทีมตั้งเอง ไม่ใช่กำหนดส่งของอาจารย์ · จบแผน 15 ม.ค.</p>
+  </header>
+
+  <main>
+    <a class="back" href="index.html">‹ กลับหน้าแรก</a>
+
+    <div class="plan-card">
+      <table class="plan">
+        <thead>
+          <tr><th>สัปดาห์</th><th>รายละเอียดและงานที่มอบหมาย</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    เนื้อหาตาม <a href="https://github.com/boss2912/Smart-Fridge-Recipe-Planner/blob/develop/docs/ROADMAP.md">docs/ROADMAP.md</a>
+    · ถ้าไม่ตรงกัน ให้ยึด ROADMAP
+  </footer>
+
+  <script>
+    // ปี 2026 ทุกวันที่ (รอบ 7–9 อยู่ในเดือนมกราคม 2027)
+    var ROUNDS = [
+      { n: 1, label: "18–24 พ.ย.", from: "2026-11-18", to: "2026-11-24",
+        goal: "เริ่มวาด ER (เขียนกฎของระบบเสร็จก่อน)", who: "ภูมิ · แบงค์ · บอส · ภีม" },
+      { n: 2, label: "25 พ.ย.–1 ธ.ค.", from: "2026-11-25", to: "2026-12-01",
+        goal: "ER ต่อ · ทุกคนรัน Flask และ PostgreSQL 18 ด้วย Docker ในเครื่องตัวเองได้", who: "ER: ภูมิ · แบงค์ · บอส · ภีม  |  Docker: ทุกคน" },
+      { n: 3, label: "2–8 ธ.ค.", from: "2026-12-02", to: "2026-12-08",
+        goal: "ER ครบข้อมูลหลัก 8 อย่าง · ตกลงรายการหน้าเว็บและข้อมูลแต่ละหน้า", who: "ทั้งทีม", off: "หยุด จ. 7 ธ.ค." },
+      { n: 4, label: "9–15 ธ.ค.", from: "2026-12-09", to: "2026-12-15",
+        goal: "Relational schema + Normalization · หน้าเว็บหลักใช้ข้อมูลสมมติ · ปิดขั้น 2 · เปิดงาน SQL คนละ 1 เรื่อง", who: "Schema: ไอน์ · กก  |  เว็บ: ทีมเว็บ", off: "หยุด พฤ. 10 ธ.ค." },
+      { n: 5, label: "16–22 ธ.ค.", from: "2026-12-16", to: "2026-12-22",
+        goal: "SQL สร้างตาราง + ข้อมูลตัวอย่าง · backend ต่อ database · ล็อกอิน", who: "ทุกคน คนละ 1 เรื่อง · เจตน์ รวมไฟล์" },
+      { n: 6, label: "23–29 ธ.ค.", from: "2026-12-23", to: "2026-12-29",
+        goal: "query + API + หน้าเว็บ · ปิดขั้น 3", who: "ทีม SQL · ทีมเว็บ" },
+      { n: 7, label: "30 ธ.ค.–5 ม.ค.", from: "2026-12-30", to: "2027-01-05",
+        goal: "รอบสำรอง เก็บงานที่เลื่อนมา · ทำ compose สำหรับเดโม · ทดสอบทั้งวงจรผ่านเบราว์เซอร์แบบ 2 เครื่อง", who: "ทั้งทีม", off: "หยุด 31 ธ.ค. · 1 ม.ค." },
+      { n: 8, label: "6–12 ม.ค.", from: "2027-01-06", to: "2027-01-12",
+        goal: "ร่างรายงาน + สไลด์ · ซ้อมถามตอบรอบแรก", who: "ทุกคนเขียนส่วนของตัวเอง" },
+      { n: 9, label: "13–15 ม.ค.", from: "2027-01-13", to: "2027-01-15",
+        goal: "ฉบับสมบูรณ์ · ซ้อมนำเสนอและถามตอบ · ปิดขั้น 4", who: "ทั้งทีม" }
+    ];
+
+    var today = new Date();
+    var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+    var tbody = document.getElementById("rows");
+
+    ROUNDS.forEach(function (r) {
+      var tr = document.createElement("tr");
+      if (iso >= r.from && iso <= r.to) tr.className = "now";
+
+      var wk = document.createElement("td");
+      wk.className = "wk";
+      var b = document.createElement("b"); b.textContent = r.n;
+      var s = document.createElement("span"); s.textContent = r.label;
+      wk.appendChild(b); wk.appendChild(s);
+
+      var d = document.createElement("td");
+      var g = document.createElement("span"); g.className = "goal"; g.textContent = r.goal;
+      var w = document.createElement("span"); w.className = "who"; w.textContent = r.who;
+      d.appendChild(g); d.appendChild(w);
+      if (r.off) {
+        var o = document.createElement("span"); o.className = "off"; o.textContent = r.off;
+        d.appendChild(o);
+      }
+
+      tr.appendChild(wk); tr.appendChild(d);
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>

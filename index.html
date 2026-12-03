@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Fridge & Recipe Planner — วิธีทำงานของโครงงาน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Smart Fridge &amp; Recipe Planner</h1>
+    <p>โครงงานวิชา 310-2309 Database Systems · 5 ขั้นของโครงงาน</p>
+  </header>
+
+  <main class="wheel-wrap">
+    <div class="wheel-stage">
+      <svg id="wheel" viewBox="0 0 600 600" role="group" aria-label="วงกลม 5 ขั้นของโครงงาน"></svg>
+    </div>
+
+    <div class="spin">
+      <button type="button" id="prev" aria-label="หมุนทวนเข็ม">↺ หมุนซ้าย</button>
+      <button type="button" id="next" aria-label="หมุนตามเข็ม">หมุนขวา ↻</button>
+    </div>
+
+    <section class="detail" id="detail" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    กดช่องสีเพื่อดูรายละเอียด · กดวงกลมตรงกลางเพื่อดูแผนรายสัปดาห์ ·
+    <a href="https://github.com/boss2912/Smart-Fridge-Recipe-Planner">ดูโค้ดบน GitHub</a>
+  </footer>
+
+  <script src="wheel.js"></script>
+</body>
+</html>
