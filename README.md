@@ -14,6 +14,8 @@
 
 > สถานะของแต่ละขั้นอยู่ที่ [`docs/ROADMAP.md`](docs/ROADMAP.md) — งานเสร็จให้ติ๊กที่นั่นพร้อมแก้บรรทัดสถานะใน README ของโฟลเดอร์นั้น ไม่ต้องแก้ไฟล์นี้
 
+🌐 [เว็บอธิบายขั้นตอนโครงงานและแผน 9 รอบ](https://boss2912.github.io/Smart-Fridge-Recipe-Planner/)
+
 ตัดสินแล้ว: ใช้ PostgreSQL ([ADR-005](docs/DECISIONS.md#adr-005--เลือก-dbms)) · แบ่งงาน 7 คน → [`docs/TEAM_AND_WORKFLOW.md`](docs/TEAM_AND_WORKFLOW.md) · เว็บใช้ Python + Flask ([ADR-009](docs/DECISIONS.md#adr-009--เลือกภาษาและวิธีรันเว็บแอป)) และรันด้วย Docker Compose ([ADR-021](docs/DECISIONS.md#adr-021--รันเว็บแอปและฐานข้อมูลด้วย-docker-compose)) · กติกา branch → [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ---
@@ -59,8 +61,6 @@
 ---
 
 ## 🏗️ สถาปัตยกรรม — Distributed System
-
-🌐 ดูภาพรวมขั้นตอนโครงงานและแผน 9 รอบแบบกดดูได้: https://boss2912.github.io/Smart-Fridge-Recipe-Planner/
 
 ระบบแบ่งเป็น 4 ส่วน คือ Nginx (ทางเข้า) · frontend (หน้าเว็บ) · backend (Flask) · database (DBMS) ผู้ใช้ทั้ง 2 กลุ่มเข้าใช้ผ่านเบราว์เซอร์ · frontend กับ backend รันเป็นโปรแกรม Flask ตัวเดียว · วันนำเสนอใช้ 2 เครื่องผ่าน Docker: เครื่อง 1 Nginx · เครื่อง 2 Flask + PostgreSQL ([ADR-021](docs/DECISIONS.md#adr-021--รันเว็บแอปและฐานข้อมูลด้วย-docker-compose))
 
