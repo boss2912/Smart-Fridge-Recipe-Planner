@@ -2,7 +2,7 @@
 
 👤 ER Diagram: ภูมิ · แบงค์ · บอส · ภีม · Relational Schema + Normalization: ไอน์ · กก — ดู [`../docs/TEAM_AND_WORKFLOW.md`](../docs/TEAM_AND_WORKFLOW.md)
 
-> 🟡 **ขั้น 2 เริ่มแล้ว** — [กฎของระบบ](business-rules.md) เสร็จแล้ว · วาด [ER Diagram](er-diagram.drawio.png) ครบข้อมูลหลัก 8 อย่าง (10 entities · 12 เส้นความสัมพันธ์) แล้ว · ตรวจทั้งรูปเทียบกฎแล้ว #20 · ต่อไปแปลงเป็น relational schema
+> 🟡 **ขั้น 2 เริ่มแล้ว** — [กฎของระบบ](business-rules.md) เสร็จแล้ว · วาด [ER Diagram](er-diagram.drawio.png) ครบข้อมูลหลัก 8 อย่าง (10 entities · 10 เส้นความสัมพันธ์) แล้ว · ตรวจทั้งรูปเทียบกฎแล้ว #20 · ตัด `household_id` ของ `lot` กับ `cooking` และใช้ชื่อ `recipe_multiplier` ตามผล #40 (#45) · ต่อไปแปลงเป็น relational schema
 
 ## หน้าที่
 
@@ -26,7 +26,7 @@ design/
 
 - entity เป็นตาราง แถวบนสุดคือชื่อ entity แต่ละแถวข้างล่างคือ attribute มีช่อง PK / FK อยู่หน้าชื่อ
 - ชื่อ entity และ attribute เป็นภาษาอังกฤษ ตัวเล็ก คั่นด้วย `_` เช่น `household_id`
-- เส้นความสัมพันธ์แบบ crow's foot เช่น หนึ่งบ้านมีล็อตได้ศูนย์ถึงหลายล็อต
+- เส้นความสัมพันธ์แบบ crow's foot เช่น หนึ่งวัตถุดิบมีล็อตได้ศูนย์ถึงหลายล็อต
 
 ## ต้องครอบอะไรบ้าง
 
