@@ -2,7 +2,7 @@
 
 👤 เจตน์ · ไอน์ · กก
 
-> 🟡 **มีโครง Flask แล้ว** ([#11](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/11)) · `app.py` ส่งหน้าแรกได้ ยังไม่ต่อ database · วิธีติดตั้งและรัน → [`../INSTALL.md`](../INSTALL.md) — เริ่มพร้อมขั้น 2 ([ADR-008](../docs/DECISIONS.md#adr-008--ทำเป็นเว็บแอปที่ใช้งานได้จริง)) · เป็นงานเพิ่มนอกงานส่ง 4 ชิ้นของอาจารย์ (Lecture 1 หน้า 11)
+> 🟡 **มีโครง Flask แล้ว** ([#11](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/11)) · `app.py` ส่งหน้าแรกได้ ยังไม่ต่อ database · ข้อตกลงหน้าเว็บและ route → [`ROUTES.md`](ROUTES.md) ([#37](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/37)) · วิธีติดตั้งและรัน → [`../INSTALL.md`](../INSTALL.md) — เริ่มพร้อมขั้น 2 ([ADR-008](../docs/DECISIONS.md#adr-008--ทำเป็นเว็บแอปที่ใช้งานได้จริง)) · เป็นงานเพิ่มนอกงานส่ง 4 ชิ้นของอาจารย์ (Lecture 1 หน้า 11)
 
 ## หน้าที่
 
