@@ -38,8 +38,8 @@ Proposal   →   ER Diagram +   →    SQL           →    Final Report +
 
 - [x] เขียนกฎของระบบ (business rules) แบบตัวอย่างร้านเสื้อผ้า หน้า 28–31 → [`../design/business-rules.md`](../design/business-rules.md)
 - [x] ER Diagram ที่ครอบข้อมูลหลักครบ 8 อย่าง · ร่างแรก merge แล้วใน PR #24 · ตรวจทั้งรูปเทียบกฎแล้วใน #20 · ตัดคอลัมน์บ้านซ้ำใน `lot` กับ `cooking` เพื่อขึ้น 3NF และเปลี่ยนชื่อเป็น `recipe_multiplier` ตามผล #40 (#45)
-- [ ] แปลง ER เป็น relational schema พร้อม PK / FK
-- [ ] Normalization
+- [x] แปลง ER เป็น relational schema พร้อม PK / FK → [`../design/relational-schema.md`](../design/relational-schema.md) (#48)
+- [x] Normalization ถึง 3NF พร้อมเหตุผลทีละขั้น (#48)
 
 ## ⬜ ขั้น 3 · SQL Implementation Script
 

@@ -2,7 +2,7 @@
 
 👤 ER Diagram: ภูมิ · แบงค์ · บอส · ภีม · Relational Schema + Normalization: ไอน์ · กก — ดู [`../docs/TEAM_AND_WORKFLOW.md`](../docs/TEAM_AND_WORKFLOW.md)
 
-> 🟡 **ขั้น 2 เริ่มแล้ว** — [กฎของระบบ](business-rules.md) เสร็จแล้ว · วาด [ER Diagram](er-diagram.drawio.png) ครบข้อมูลหลัก 8 อย่าง (10 entities · 10 เส้นความสัมพันธ์) แล้ว · ตรวจทั้งรูปเทียบกฎแล้ว #20 · ตัด `household_id` ของ `lot` กับ `cooking` และใช้ชื่อ `recipe_multiplier` ตามผล #40 (#45) · ต่อไปแปลงเป็น relational schema
+> 🟡 **ขั้น 2 เริ่มแล้ว** — [กฎของระบบ](business-rules.md) เสร็จแล้ว · วาด [ER Diagram](er-diagram.drawio.png) ครบข้อมูลหลัก 8 อย่าง (10 entities · 10 เส้นความสัมพันธ์) แล้ว · ตรวจทั้งรูปเทียบกฎแล้ว #20 · ตัด `household_id` ของ `lot` กับ `cooking` และใช้ชื่อ `recipe_multiplier` ตามผล #40 (#45) · แปลงเป็น [relational schema](relational-schema.md) พร้อม Normalization ถึง 3NF แล้ว (#48)
 
 ## หน้าที่
 
@@ -15,7 +15,7 @@ design/
 ├── business-rules.md       ✅ กฎของระบบ เขียนแบบตัวอย่างร้านเสื้อผ้า (หน้า 28–31)
 ├── er-diagram.drawio       ✅ ไฟล์ต้นฉบับ draw.io (หน้า 13) ครบ 10 entities
 ├── er-diagram.drawio.png   ✅ รูปของไฟล์ข้างบน เปิดดูบน GitHub ได้
-└── relational-schema.md    ⬜ ตาราง คอลัมน์ PK / FK และขั้นตอน Normalization
+└── relational-schema.md    ✅ ตาราง คอลัมน์ PK / FK และขั้นตอน Normalization
 ```
 
 เก็บไฟล์ ER ทั้ง 2 แบบตาม [ADR-013](../docs/DECISIONS.md#adr-013--ไฟล์-er-เก็บทั้ง-drawio-และ-drawiopng)
