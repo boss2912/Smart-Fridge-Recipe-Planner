@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>ล็อกอินผู้ดูแลระบบ</h1>
+<p>หน้าเปล่ารอ frontend (#47) · ตัวแปรที่ Flask ส่งมา: error</p>
+{% if error %}<p>{{ error }}</p>{% endif %}
+<form method="post">
+  <label>username <input type="text" name="username"></label>
+  <label>password <input type="password" name="password"></label>
+  <button type="submit">ส่ง</button>
+</form>
+{% endblock %}

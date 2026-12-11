@@ -73,6 +73,30 @@
 | `/admin/households/<household_id>/reopen` | POST | — | — | ตั้ง `account_status` เป็น ใช้งาน (2.2) |
 | `/admin/dashboard` | GET | `lots_by_weekday` (`weekday` · `count`) · `cookings_per_week` (`week` · `count`) · `discard_by_household` (`login_name` · `total`) · `top_recipes` (`recipe_name` · `times`) | — | ภาพรวมทุกบ้าน (2.10) |
 
+## ชื่อไฟล์ template
+
+ไฟล์อยู่ใน [`../frontend/templates/`](../frontend/templates/) · route แบบ `POST` อย่างเดียวไม่มี template (ส่งแล้ว redirect) · ไฟล์ที่ frontend ยังไม่ทำเป็นหน้าเปล่าที่ extend `base.html` ([#49](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/49)) ทำหน้าจริงแล้วเขียนทับไฟล์เดิมได้เลย
+
+| URL | template |
+|---|---|
+| `/` | `index.html` |
+| `/login` | `login.html` |
+| `/register` | `register.html` |
+| `/admin/login` | `admin_login.html` |
+| `/fridge` | `fridge.html` |
+| `/alerts` | `alerts.html` |
+| `/fridge/add` | `fridge_add.html` |
+| `/lots/<lot_id>/discard` | `lot_discard.html` |
+| `/menus` | `menus.html` |
+| `/recipes/<recipe_id>/cook` | `recipe_cook.html` |
+| `/ingredients` | `ingredients.html` |
+| `/recipes` | `recipes.html` |
+| `/recipes/new` · `/recipes/<recipe_id>/edit` | `recipe_form.html` (ไฟล์เดียวกัน · หน้าสร้างใหม่ได้ `recipe` เป็น `None` และ `items` ว่าง) |
+| `/history` | `history.html` |
+| `/admin/households` | `admin_households.html` |
+| `/admin/households/<household_id>` | `admin_household.html` |
+| `/admin/dashboard` | `admin_dashboard.html` |
+
 ## จุดที่เลือกค่าเริ่มต้นไว้
 
 กฎยังไม่ได้ระบุ 4 จุดนี้ จึงเลือกค่าที่ทำง่ายที่สุดไว้ก่อน ถ้าจะเปลี่ยนให้เปิด issue แล้วแก้ไฟล์นี้

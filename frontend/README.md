@@ -2,7 +2,7 @@
 
 👤 บอส · ภีม · ภูมิ · แบงค์
 
-> 🟡 **มีโครงแล้ว** ([#11](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/11)) · template อยู่ `templates/` (`base.html` = โครงทุกหน้า) · CSS / JS / รูป อยู่ `static/` · ข้อตกลงหน้าเว็บและ route → [`../backend/ROUTES.md`](../backend/ROUTES.md) ([#37](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/37)) · วิธีรัน → [`../INSTALL.md`](../INSTALL.md) — เริ่มพร้อมขั้น 2 ([ADR-008](../docs/DECISIONS.md#adr-008--ทำเป็นเว็บแอปที่ใช้งานได้จริง)) · เป็นงานเพิ่มนอกงานส่ง 4 ชิ้นของอาจารย์ (Lecture 1 หน้า 11)
+> 🟡 **มีโครงแล้ว** ([#11](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/11)) · template อยู่ `templates/` (`base.html` = โครงทุกหน้า) · ทุกหน้าใน `ROUTES.md` มีไฟล์แล้วแต่ยังเป็นหน้าเปล่า ([#49](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/49)) รอทำหน้าจริงใน [#47](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/47) · CSS / JS / รูป อยู่ `static/` · ข้อตกลงหน้าเว็บและ route → [`../backend/ROUTES.md`](../backend/ROUTES.md) ([#37](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/37)) · วิธีรัน → [`../INSTALL.md`](../INSTALL.md) — เริ่มพร้อมขั้น 2 ([ADR-008](../docs/DECISIONS.md#adr-008--ทำเป็นเว็บแอปที่ใช้งานได้จริง)) · เป็นงานเพิ่มนอกงานส่ง 4 ชิ้นของอาจารย์ (Lecture 1 หน้า 11)
 
 ## หน้าที่
 
