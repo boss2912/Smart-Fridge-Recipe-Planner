@@ -1,6 +1,20 @@
-{% extends "base.html" %}
+{% extends "household_base.html" %}
+
+{% block title %}เมนูที่ทำได้ · Smart Fridge{% endblock %}
 
 {% block content %}
 <h1>เมนูที่ทำได้</h1>
-<p>หน้าเปล่ารอ frontend (#47) · ตัวแปรที่ Flask ส่งมา: menus</p>
+<p class="muted">เมนูที่ของในตู้ (ที่ยังไม่หมดอายุ) พอทำได้อย่างน้อย 1 เท่าของสูตร (กฎข้อ 2.6)</p>
+
+<div class="tiles">
+  {% for menu in menus %}
+  <article class="card menu-card">
+    <h2>{{ menu.recipe_name }}</h2>
+    {% if menu.seasoning_short %}<p class="badge">เครื่องปรุงไม่พอ</p>{% endif %}
+    <a class="button primary" href="{{ url_for('recipe_cook', recipe_id=menu.recipe_id) }}">ทำเมนูนี้</a>
+  </article>
+  {% else %}
+  <p class="muted">ยังไม่มีเมนูที่ทำได้จากของในตู้ตอนนี้</p>
+  {% endfor %}
+</div>
 {% endblock %}

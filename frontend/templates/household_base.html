@@ -1,0 +1,49 @@
+{# โครงของทุกหน้าฝั่งบ้านที่ล็อกอินแล้ว · หน้าตาตาม #9 (แบบตู้สั่งอาหาร)
+   ซ้าย = ปุ่มหมวด 6 อย่าง · บนกลาง = ช่องค้นหา · ขวาบน = ปุ่ม 3 ขีด
+   ปุ่มหมวดและช่องค้นหาพาไปหน้า /fridge แล้วกรองที่หน้านั้น (fridge.html) #}
+{% extends "base.html" %}
+
+{% block header %}
+<a class="brand" href="{{ url_for('fridge') }}">Smart Fridge</a>
+
+<form class="search" action="{{ url_for('fridge') }}" method="get">
+  <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="ค้นหาของในตู้">
+  <button type="submit">ค้นหา</button>
+</form>
+
+{# <details> เปิด/ปิดเองได้โดยไม่ต้องเขียน JavaScript #}
+<details class="menu">
+  <summary aria-label="เมนู">☰</summary>
+  <ul>
+    <li class="muted">โปรไฟล์ (ทำทีหลัง)</li>
+    <li>ชื่อ: บ้านหมายเลข {{ session.household_id }}</li>
+    <li class="muted">ตั้งค่า (ทำทีหลัง)</li>
+    <li>
+      <form action="{{ url_for('logout') }}" method="post">
+        <button type="submit">ออกจากระบบ</button>
+      </form>
+    </li>
+  </ul>
+</details>
+{% endblock %}
+
+{% block body %}
+<div class="layout">
+  <nav class="sidebar">
+    <p class="sidebar-title">หมวด</p>
+    {# หมวดตายตัว 6 อย่างตามกฎของระบบข้อ 2.3 #}
+    {% for name in ["เนื้อ", "ผัก", "เครื่องปรุง", "ไข่", "เครื่องดื่ม", "อื่นๆ"] %}
+    <a class="category" href="{{ url_for('fridge', category=name) }}">{{ name }}</a>
+    {% endfor %}
+
+    <p class="sidebar-title">หน้า</p>
+    <a href="{{ url_for('fridge') }}">ตู้เย็น</a>
+    <a href="{{ url_for('fridge_add') }}">เพิ่มของเข้าตู้</a>
+    <a href="{{ url_for('alerts') }}">ของใกล้หมดอายุ</a>
+    <a href="{{ url_for('menus') }}">เมนูที่ทำได้</a>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

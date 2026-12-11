@@ -1,6 +1,47 @@
-{% extends "base.html" %}
+{% extends "household_base.html" %}
+
+{% block title %}ของใกล้หมดอายุ · Smart Fridge{% endblock %}
 
 {% block content %}
 <h1>ของใกล้หมดอายุ</h1>
-<p>หน้าเปล่ารอ frontend (#47) · ตัวแปรที่ Flask ส่งมา: near_expiry · expired</p>
+<p class="muted">ใกล้หมดอายุ = เหลือ 1–3 วัน · หมดอายุแล้ว = ถึงวันหมดอายุแล้ว · ของที่ไม่มีวันหมดอายุไม่ขึ้นหน้านี้ (กฎข้อ 2.4)</p>
+
+<h2>ใกล้หมดอายุ</h2>
+<table>
+  <thead>
+    <tr><th>วัตถุดิบ</th><th>คงเหลือ</th><th>วันหมดอายุ</th><th>เหลืออีก</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for lot in near_expiry %}
+    <tr class="warn">
+      <td>{{ lot.ingredient_name }}</td>
+      <td>{{ lot.remaining_quantity }} {{ lot.standard_unit }}</td>
+      <td>{{ lot.expiry_date }}</td>
+      <td>{{ lot.days_left }} วัน</td>
+      <td><a href="{{ url_for('lot_discard', lot_id=lot.lot_id) }}">ทิ้ง</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="muted">ไม่มี</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>หมดอายุแล้ว</h2>
+<table>
+  <thead>
+    <tr><th>วัตถุดิบ</th><th>คงเหลือ</th><th>วันหมดอายุ</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for lot in expired %}
+    <tr class="danger">
+      <td>{{ lot.ingredient_name }}</td>
+      <td>{{ lot.remaining_quantity }} {{ lot.standard_unit }}</td>
+      <td>{{ lot.expiry_date }}</td>
+      <td><a href="{{ url_for('lot_discard', lot_id=lot.lot_id) }}">ทิ้ง</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">ไม่มี</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
 {% endblock %}

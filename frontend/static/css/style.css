@@ -1,13 +1,90 @@
+/* หน้าตาตาม #9 (แบบตู้สั่งอาหาร): ปุ่มใหญ่ กดง่าย · หมวดซ้าย · ค้นหาบนกลาง · ปุ่ม 3 ขีดขวาบน */
+
+:root {
+  --main: #c8102e;      /* สีปุ่มหลัก */
+  --line: #ddd;
+  --soft: #f6f6f6;
+  --muted: #777;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
 }
 
+/* ---- แถบบน: โลโก้ซ้าย · ค้นหากลาง · ปุ่ม 3 ขีดขวา (grid 3 คอลัมน์) ---- */
 header {
   padding: 1rem;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
 }
+.brand { font-weight: bold; font-size: 1.25rem; color: var(--main); text-decoration: none; }
+.search { display: flex; gap: .5rem; }
+.search input { width: min(40vw, 24rem); }
+
+.menu { justify-self: end; position: relative; }
+.menu summary { list-style: none; cursor: pointer; font-size: 1.75rem; padding: 0 .5rem; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu ul {
+  position: absolute; right: 0; margin: .25rem 0 0; padding: .5rem 1rem;
+  list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  min-width: 12rem; z-index: 10;
+}
+.menu li { padding: .4rem 0; }
 
 main {
   padding: 1rem;
+}
+
+/* ---- ฝั่งบ้าน: เมนูหมวดซ้าย + เนื้อหาขวา ---- */
+.layout { display: grid; grid-template-columns: 11rem 1fr; min-height: calc(100vh - 4rem); }
+.layout main { min-width: 0; }
+.sidebar { background: var(--soft); padding: 1rem .75rem; display: flex; flex-direction: column; gap: .4rem; }
+.sidebar a { padding: .5rem .75rem; border-radius: 8px; color: inherit; text-decoration: none; }
+.sidebar a:hover { background: #fff; }
+.sidebar .category { background: #fff; border: 1px solid var(--line); font-size: 1.1rem; padding: .9rem .75rem; }
+.sidebar-title { margin: .75rem 0 .25rem; font-size: .85rem; color: var(--muted); }
+
+/* ---- ของทั่วไป ---- */
+input, button, .button { font: inherit; padding: .45rem .6rem; }
+button, .button {
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  cursor: pointer; color: inherit; text-decoration: none; display: inline-block;
+}
+.primary { background: var(--main); border-color: var(--main); color: #fff; }
+.muted { color: var(--muted); }
+.error { color: var(--main); font-weight: bold; }
+.badge { display: inline-block; margin: 0 0 .5rem; padding: .15rem .5rem; border-radius: 999px; background: #fff3cd; }
+
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; background: #fff; }
+.narrow { max-width: 24rem; margin: 2rem auto; }
+.stack { display: flex; flex-direction: column; gap: .75rem; }
+.stack label { display: flex; flex-direction: column; gap: .25rem; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); }
+tr.warn { background: #fff8e1; }
+tr.danger { background: #fdecea; }
+
+/* ---- ตะกร้า: ปุ่มวัตถุดิบซ้าย · ตะกร้าขวา ---- */
+.kiosk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1rem; align-items: start; }
+.tiles { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.tile { width: 8rem; min-height: 5rem; font-size: 1.1rem; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.tile small { color: var(--muted); font-size: .8rem; }
+.basket th, .basket td { padding: .35rem .25rem; }
+.basket input[type=number] { width: 5rem; }
+.basket input[type=date] { width: 9.5rem; }
+.menu-card { width: 14rem; }
+
+/* จอแคบ (มือถือ): เรียงลงมาเป็นแถวเดียว */
+@media (max-width: 700px) {
+  header { grid-template-columns: 1fr auto; }
+  .search { grid-column: 1 / -1; grid-row: 2; }
+  .search input { width: 100%; }
+  .layout, .kiosk { grid-template-columns: 1fr; }
+  .sidebar { flex-direction: row; flex-wrap: wrap; }
 }

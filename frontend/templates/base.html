@@ -8,10 +8,14 @@
 </head>
 <body>
   <header>
-    <a href="{{ url_for('index') }}">Smart Fridge</a>
+    {# หน้าของบ้านเขียนทับ block นี้ใน household_base.html (ช่องค้นหา + ปุ่ม 3 ขีด ตาม #9) #}
+    {% block header %}<a class="brand" href="{{ url_for('index') }}">Smart Fridge</a>{% endblock %}
   </header>
+  {# หน้าของบ้านเขียนทับ block นี้เพื่อเพิ่มเมนูหมวดด้านซ้าย #}
+  {% block body %}
   <main>
     {% block content %}{% endblock %}
   </main>
+  {% endblock %}
 </body>
 </html>
