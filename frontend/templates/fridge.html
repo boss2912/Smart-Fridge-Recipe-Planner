@@ -1,6 +1,38 @@
-{% extends "base.html" %}
+{% extends "household_base.html" %}
+
+{% block title %}ตู้เย็น · Smart Fridge{% endblock %}
 
 {% block content %}
-<h1>ตู้เย็น</h1>
-<p>หน้าเปล่ารอ frontend (#47) · ตัวแปรที่ Flask ส่งมา: lots</p>
+{# ปุ่มหมวดส่ง ?category=... และช่องค้นหาส่ง ?q=... มาที่หน้านี้ (household_base.html)
+   กรองใน template เลย ไม่ต้องแก้ backend · ไม่ได้เลือกอะไร = แสดงทุกล็อต #}
+{% set category = request.args.get('category', '') %}
+{% set q = request.args.get('q', '').strip() %}
+
+<h1>ตู้เย็น{% if category %} · {{ category }}{% endif %}</h1>
+{% if q %}<p>ผลค้นหา "{{ q }}" · <a href="{{ url_for('fridge') }}">ล้างการค้นหา</a></p>{% endif %}
+
+<table>
+  <thead>
+    <tr>
+      <th>วัตถุดิบ</th><th>หมวด</th><th>คงเหลือ</th><th>วันซื้อ</th><th>วันหมดอายุ</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {# for ... if ... = วนเฉพาะแถวที่ผ่านเงื่อนไข · q ว่าง → q in ชื่อ เป็นจริงทุกแถว #}
+    {% for lot in lots if (not category or lot.category_name == category) and q in lot.ingredient_name %}
+    <tr>
+      <td>{{ lot.ingredient_name }}</td>
+      <td>{{ lot.category_name }}</td>
+      <td>{{ lot.remaining_quantity }} {{ lot.standard_unit }}</td>
+      <td>{{ lot.purchase_date }}</td>
+      <td>{{ lot.expiry_date or "ไม่มี" }}</td>
+      <td><a href="{{ url_for('lot_discard', lot_id=lot.lot_id) }}">ทิ้ง</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">ไม่มีของที่ตรงกับเงื่อนไข</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p><a class="button primary" href="{{ url_for('fridge_add') }}">+ เพิ่มของเข้าตู้</a></p>
 {% endblock %}

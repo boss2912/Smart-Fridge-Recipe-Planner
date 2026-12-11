@@ -1,6 +1,51 @@
-{% extends "base.html" %}
+{% extends "household_base.html" %}
+
+{% block title %}เพิ่มของเข้าตู้ · Smart Fridge{% endblock %}
 
 {% block content %}
 <h1>เพิ่มของเข้าตู้</h1>
-<p>หน้าเปล่ารอ frontend (#47) · ตัวแปรที่ Flask ส่งมา: ingredients · today</p>
+<p class="muted">กดวัตถุดิบใส่ตะกร้า กรอกจำนวนกับวันหมดอายุ แล้วบันทึกทีเดียว · วันหมดอายุเว้นว่างได้ = ไม่หมดอายุ (กฎข้อ 2.4)</p>
+
+<div class="kiosk">
+  {# ซ้าย: ปุ่มวัตถุดิบ แยกตามหมวด #}
+  <section class="picker">
+    {% for name in ["เนื้อ", "ผัก", "เครื่องปรุง", "ไข่", "เครื่องดื่ม", "อื่นๆ"] %}
+      {% set items = ingredients | selectattr("category_name", "equalto", name) | list %}
+      {% if items %}
+      <h2>{{ name }}</h2>
+      <div class="tiles">
+        {% for i in items %}
+        <button type="button" class="tile" data-template="basket-row" data-target="basket"
+                data-id="{{ i.ingredient_id }}" data-name="{{ i.ingredient_name }}" data-unit="{{ i.standard_unit }}">
+          {{ i.ingredient_name }}<small>{{ i.standard_unit }}</small>
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endfor %}
+  </section>
+
+  {# ขวา: ตะกร้า = ฟอร์มที่ส่งไป backend · ชื่อฟิลด์ตาม backend/ROUTES.md #}
+  <form method="post" class="basket card" data-need-rows="basket">
+    <h2>ตะกร้า</h2>
+    <label>วันซื้อ (ใช้กับทุกแถว) <input type="date" name="purchase_date" value="{{ today }}" required></label>
+    <table>
+      <thead><tr><th>วัตถุดิบ</th><th>จำนวน</th><th>วันหมดอายุ</th><th></th></tr></thead>
+      <tbody id="basket"></tbody>
+    </table>
+    <button type="submit" class="primary">บันทึกเข้าตู้</button>
+  </form>
+</div>
+
+{# แถวต้นแบบ 1 แถว · basket.js คัดลอกไปใส่ตะกร้าทุกครั้งที่กดปุ่มวัตถุดิบ (ชื่อ input ซ้ำกันทุกแถว backend อ่านด้วย getlist) #}
+<template id="basket-row">
+  <tr>
+    <td><span class="name"></span><input type="hidden" name="ingredient_id[]"></td>
+    <td><input type="number" name="initial_quantity[]" min="0.01" step="0.01" required> <span class="unit"></span></td>
+    <td><input type="date" name="expiry_date[]"></td>
+    <td><button type="button" class="remove-row">เอาออก</button></td>
+  </tr>
+</template>
+
+<script src="{{ url_for('static', filename='js/basket.js') }}"></script>
 {% endblock %}

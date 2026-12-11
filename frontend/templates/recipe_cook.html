@@ -1,6 +1,64 @@
-{% extends "base.html" %}
+{% extends "household_base.html" %}
+
+{% block title %}ทำ{{ recipe.recipe_name }} · Smart Fridge{% endblock %}
 
 {% block content %}
-<h1>ทำอาหาร</h1>
-<p>หน้าเปล่ารอ frontend (#47) · ตัวแปรที่ Flask ส่งมา: recipe · seasonings</p>
+<h1>ทำ{{ recipe.recipe_name }}</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<section class="card">
+  <h2>วิธีทำ</h2>
+  <p>{{ recipe.instructions }}</p>
+
+  <h2>วัตถุดิบในสูตร (1 เท่า)</h2>
+  <table>
+    <thead><tr><th>วัตถุดิบ</th><th>ปริมาณ</th><th></th></tr></thead>
+    <tbody>
+      {% for item in recipe["items"] %}
+      <tr>
+        <td>{{ item.ingredient_name }}</td>
+        <td>{{ item.quantity_required }} {{ item.standard_unit }}</td>
+        <td>{% if item.is_seasoning %}<span class="muted">เครื่องปรุง · ไม่พอก็หักเท่าที่มี</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{# ชื่อฟิลด์ตาม backend/ROUTES.md: recipe_multiplier · extra_ingredient_id[] · extra_quantity[] · หรือ no_extra #}
+<form method="post" class="card stack">
+  <label>ทำกี่เท่าของสูตร <input type="number" name="recipe_multiplier" value="1" min="1" step="1" required></label>
+
+  <h2>เครื่องปรุงเพิ่มเติม</h2>
+  <p class="muted">กดเครื่องปรุงที่จะใส่เพิ่มจากสูตร แล้วกรอกจำนวนแบบประมาณ (กฎข้อ 2.7)</p>
+  <div class="tiles">
+    {% for s in seasonings %}
+    <button type="button" class="tile" data-template="extra-row" data-target="extras"
+            data-id="{{ s.ingredient_id }}" data-name="{{ s.ingredient_name }}" data-unit="{{ s.standard_unit }}">
+      {{ s.ingredient_name }}<small>{{ s.standard_unit }}</small>
+    </button>
+    {% else %}
+    <p class="muted">บ้านนี้ยังไม่มีเครื่องปรุง</p>
+    {% endfor %}
+  </div>
+  <table>
+    <tbody id="extras"></tbody>
+  </table>
+
+  <div class="actions">
+    <button type="submit" class="primary">บันทึกการทำอาหาร</button>
+    {# ปุ่มนี้ส่ง no_extra=1 ไปด้วย · formnovalidate = ไม่ต้องกรอกช่องจำนวนของแถวเครื่องปรุงที่เพิ่มไว้ #}
+    <button type="submit" name="no_extra" value="1" formnovalidate>ไม่มีเพิ่มเติม · บันทึกเลย</button>
+  </div>
+</form>
+
+<template id="extra-row">
+  <tr>
+    <td><span class="name"></span><input type="hidden" name="extra_ingredient_id[]"></td>
+    <td><input type="number" name="extra_quantity[]" min="0.01" step="0.01" required> <span class="unit"></span></td>
+    <td><button type="button" class="remove-row">เอาออก</button></td>
+  </tr>
+</template>
+
+<script src="{{ url_for('static', filename='js/basket.js') }}"></script>
 {% endblock %}
