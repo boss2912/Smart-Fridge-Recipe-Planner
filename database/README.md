@@ -2,7 +2,7 @@
 
 👤 SQL สร้างตาราง + ข้อมูลตัวอย่าง + query ของตารางตัวเอง: ทุกคน คนละ 1 เรื่อง · รวมไฟล์และตรวจทั้งชุด: เจตน์ ([ADR-018](../docs/DECISIONS.md#adr-018--ทุกคนเขียน-sql-ตารางของตัวเองคนละ-1-เรื่อง)) · SQL query ตามกฎของระบบ: ภูมิ · แบงค์ · บอส · ภีม — ดู [`../docs/TEAM_AND_WORKFLOW.md`](../docs/TEAM_AND_WORKFLOW.md)
 
-> ⬜ **ขั้น 3 ยังไม่เริ่ม** — เริ่มรอบที่ 5 (16 ธ.ค.) หลัง Relational Schema เสร็จ · DBMS คือ **PostgreSQL** ([ADR-005](../docs/DECISIONS.md#adr-005--เลือก-dbms))
+> 🟡 **ขั้น 3 เริ่มแล้ว** — มี SQL ของ `household` แล้ว ([#52](https://github.com/boss2912/Smart-Fridge-Recipe-Planner/issues/52)) อีก 6 เรื่องยังไม่มี · DBMS คือ **PostgreSQL** ([ADR-005](../docs/DECISIONS.md#adr-005--เลือก-dbms))
 
 ## หน้าที่
 
